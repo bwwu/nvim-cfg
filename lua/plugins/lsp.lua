@@ -4,13 +4,6 @@ return {
     "hrsh7th/cmp-nvim-lsp", -- Links LSP diagnostics to your autocomplete menu
   },
   config = function()
-    -- 1. Grab modern capabilities (if using autocompletion)
-    local capabilities = {}
-    local has_cmp, cmp_lsp = pcall(require, "cmp_nvim_lsp")
-    if has_cmp then
-      capabilities = cmp_lsp.default_capabilities()
-    end
-
     -- Show clippy errors inline
     vim.diagnostic.config({
       virtual_text = {
@@ -29,27 +22,13 @@ return {
         ['<CR>'] = cmp.mapping.confirm({ select = true }),
       }),
       sources = cmp.config.sources({
-        { name = 'nvim-lspconfig' },
+        { name = 'nvim_lsp' },
       })
     })
 
-    -- 2. Configure rust_analyzer using the native vim.lsp.config API
-    vim.lsp.config("rust_analyzer", {
-      capabilities = capabilities,
-      settings = {
-        ["rust-analyzer"] = {
-          check = {
-            command = "clippy", -- Swaps standard cargo check for clippy
-          },
-        },
-      },
-    })
+    -- rust-analyzer is started by rustaceanvim (see rust.lua), not here.
 
-    -- 3. Globally enable the language server
-    -- (This tells Neovim to start monitoring and attaching it to files)
-    vim.lsp.enable("rust_analyzer")
-
-    -- 4. Set up global LSP Keybindings (runs natively when any LSP connects to a buffer)
+    -- Set up global LSP Keybindings (runs natively when any LSP connects to a buffer)
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("UserLspConfig", {}),
       callback = function(ev)
