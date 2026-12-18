@@ -1,19 +1,15 @@
 return {
-  "catppuccin/nvim",
-  name = "catppuccin",
+  "sainnhe/gruvbox-material",
+  lazy = false,
   priority = 1000, -- Forces Lazy to load the colorscheme before any other plugin
   config = function()
-    require("catppuccin").setup({
-      flavour = "mocha", -- Variations: latte, frappe, macchiato, mocha
-      transparent_background = false,
-      integrations = {
-        treesitter = true,    -- Enables high-fidelity color mapping
-        native_lsp = { enabled = true }, -- Colors your inline Clippy errors perfectly
-        cmp = true,           -- Colors your isolated autocomplete menu
-      },
-    })
+    -- Options must be set before the colorscheme is loaded
+    vim.g.gruvbox_material_background = "medium" -- Variations: hard, medium, soft
+    vim.g.gruvbox_material_foreground = "material" -- Variations: material, mix, original
+    vim.g.gruvbox_material_enable_italic = true
+    vim.g.gruvbox_material_better_performance = 1
 
     -- Activate the theme
-    vim.cmd.colorscheme("catppuccin")
+    vim.cmd.colorscheme("gruvbox-material")
   end,
 }
